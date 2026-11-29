@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load evaluation_extras %}
+{% block title %}Evaluation dashboard{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Modules 30 &amp; 33-34 &middot; Evaluation</div>
+    <h1 class="mt-0">Evaluation dashboard</h1>
+    <p class="muted small mt-0">Baseline vs. hybrid vs. full system, run against the gold question set. Generate a new row with <code>python manage.py run_evaluation --config &lt;baseline|hybrid|full&gt;</code>.</p>
+  </div>
+</div>
+
+<div class="card">
+  {% if runs %}
+  <table>
+    <thead>
+      <tr>
+        <th>Run</th><th>Config</th><th>N</th><th>Recall@5</th><th>Answer accuracy</th>
+        <th>Citation precision</th><th>Hallucination rate</th><th>Permission enforcement</th>
+        <th>Avg latency</th><th>P95 latency</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for run in runs %}
+      <tr>
+        <td>{{ run.name }}</td>
+        <td class="small">{% if run.use_hybrid %}hybrid{% else %}vector-only{% endif %}{% if run.use_reranker %} + reranker{% endif %}</td>
+        <td>{{ run.total_questions }}</td>
+        <td>{{ run.recall_at_5|percentage }}{% if run.recall_at_5 != None %}{% endif %}</td>
+        <td>{{ run.answer_accuracy|percentage }}{% if run.answer_accuracy != None %}{% endif %}</td>
+        <td>{{ run.citation_precision|percentage }}{% if run.citation_precision != None %}{% endif %}</td>
+        <td>{{ run.hallucination_rate|percentage }}{% if run.hallucination_rate != None %}{% endif %}</td>
+        <td>{% if run.permission_enforcement_rate != None %}{{ run.permission_enforcement_rate|percentage }}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+        <td>{{ run.avg_latency_seconds|floatformat:2 }}s</td>
+        <td>{{ run.p95_latency_seconds|floatformat:2 }}s</td>
+        <td><a href="{% url 'evaluation:run_detail' run.pk %}" class="small">Detail &rarr;</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    No evaluation runs yet.<br>
+    Run <code>python manage.py load_gold_questions</code> then <code>python manage.py run_evaluation --config baseline</code> (and again with <code>hybrid</code> / <code>full</code>) to populate this table.
+  </div>
+  {% endif %}
+</div>
+
+<p class="small muted">Percentages are computed directly from whatever is indexed and configured when each run executes &mdash; nothing here is a placeholder number. See <code>docs/evaluation.md</code> for exactly how each metric is defined and its known limitations.</p>
+{% endblock %}

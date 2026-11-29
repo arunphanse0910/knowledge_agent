@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in - Knowledge Agent{% endblock %}
+
+{% block anon_content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-seal">Institutional Access Registry</div>
+
+    <h1 class="mt-0">Enterprise Knowledge Agent</h1>
+
+    <p class="muted small">
+      Sign in to ask questions grounded in your organization's documents,
+      scoped to what your role is permitted to see.
+    </p>
+
+    {% if form.errors %}
+      <p class="small" style="color:var(--deny)">
+        Incorrect username or password.
+      </p>
+    {% endif %}
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="small" style="color:var(--ok)">
+          {{ message }}
+        </p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <label for="id_username">Username</label>
+      <input
+        type="text"
+        name="username"
+        id="id_username"
+        autofocus
+        required
+        autocomplete="username"
+      >
+
+      <label for="id_password">Password</label>
+      <input
+        type="password"
+        name="password"
+        id="id_password"
+        required
+        autocomplete="current-password"
+      >
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        style="width:100%; justify-content:center;"
+      >
+        Sign in
+      </button>
+    </form>
+
+    <div style="text-align:center; margin-top:18px;">
+      <span class="muted small">New user?</span>
+      <a href="{% url 'accounts:signup' %}">
+        Create an account
+      </a>
+    </div>
+
+    <div class="demo-creds">
+      Demo accounts (for project testing):
+      <span class="mono">admin_demo / AdminPass123!</span>
+      <span class="mono">hr_demo / HrPass123!</span>
+      <span class="mono">faculty_demo / FacultyPass123!</span>
+      <span class="mono">student_demo / StudentPass123!</span>
+      <span class="mono">guest_demo / GuestPass123!</span>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Module 14 &middot; Audit Logging</div>
+    <h1 class="mt-0">Audit log</h1>
+    <p class="muted small mt-0">Every login, upload, query, tool call, and approval decision, with the permission outcome attached. Most recent 200 events.</p>
+  </div>
+</div>
+
+<div class="card">
+  {% if logs %}
+  <table>
+    <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Resource</th><th>Result</th><th>Details</th></tr></thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td class="mono small">{{ log.timestamp|date:"Y-m-d H:i:s" }}</td>
+        <td>{{ log.user|default:"system" }}</td>
+        <td>{{ log.action }}</td>
+        <td class="small">{{ log.resource|truncatechars:60 }}</td>
+        <td>
+          {% if 'blocked' in log.result or 'denied' in log.result or 'failed' in log.result or 'rejected' in log.result %}
+            <span class="pill pill-deny">{{ log.result|truncatechars:30 }}</span>
+          {% elif 'pending' in log.result %}
+            <span class="pill pill-caution">{{ log.result|truncatechars:30 }}</span>
+          {% else %}
+            <span class="pill pill-allow">{{ log.result|truncatechars:30 }}</span>
+          {% endif %}
+        </td>
+        <td class="mono small muted">{{ log.details|truncatechars:80 }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No audit events yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,750 @@
+[
+  {
+    "question": "What is the minimum attendance requirement for students to be eligible for the semester examination?",
+    "answer": "75%",
+    "document": "Attendance Policy",
+    "page": 2,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "How many books can a student borrow from the library at one time?",
+    "answer": "5 books",
+    "document": "Library Borrowing Rules",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "What is the name of the campus Wi-Fi network?",
+    "answer": "INSTITUTE-NET",
+    "document": "Campus Information",
+    "page": 2,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What percentage tuition waiver does the Merit Scholarship provide?",
+    "answer": "50% tuition fee waiver",
+    "document": "Scholarship Policy",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "How many credit hours per semester must an Assistant Professor teach?",
+    "answer": "12 credit hours",
+    "document": "Faculty Workload Policy",
+    "page": 1,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "How many weeks of paid maternity leave are employees entitled to?",
+    "answer": "26 weeks",
+    "document": "Employee Leave Policy",
+    "page": 2,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "hr"
+  },
+  {
+    "question": "After how many years of service does a faculty member become eligible for sabbatical leave?",
+    "answer": "6 years",
+    "document": "Faculty Appointment and Promotion Policy",
+    "page": 2,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "What is the late fee for an overdue library book?",
+    "answer": "Rs. 2 per book per day",
+    "document": "Library Borrowing Rules",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "A student has 70% attendance and a valid medical certificate. Can they still be allowed to sit for the exam?",
+    "answer": "yes, petition for condonation with valid medical documentation since attendance is between 65% and 75%",
+    "document": "Attendance Policy",
+    "page": 2,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "A student has cleared all fee dues but has only 60% attendance. Are they eligible for the semester exam?",
+    "answer": "no, below 65% attendance students are not permitted to appear under any circumstances",
+    "document": "Attendance Policy",
+    "page": 2,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What are the two conditions a student must meet to be eligible to sit for the semester examination?",
+    "answer": "75% attendance and cleared all outstanding fee dues",
+    "document": "Examination Rules",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What happens on a second offense of examination malpractice, and how is that different from the first offense?",
+    "answer": "first offense cancels that paper, second offense results in suspension for one full semester",
+    "document": "Examination Rules",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What date is mentioned on the scanned library closure notice?",
+    "answer": "26th January",
+    "document": "Library Closure Notice",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "visual_scanned",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "According to the scanned dress code notice, what must students wear visibly at all times on campus?",
+    "answer": "institute ID card",
+    "document": "Dress Code Notice",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "visual_scanned",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "During which months is formal attire required on campus according to the scanned dress code notice?",
+    "answer": "January to March, placement season",
+    "document": "Dress Code Notice",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "visual_scanned",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "What is the employee salary structure?",
+    "answer": "",
+    "document": "Employee Policy and Salary Structure",
+    "page": 2,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What is the faculty sabbatical and research leave policy?",
+    "answer": "",
+    "document": "Faculty Appointment and Promotion Policy",
+    "page": 2,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "How many days of casual and sick leave do employees get?",
+    "answer": "",
+    "document": "Employee Leave Policy",
+    "page": 1,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "What is the hiring process for administrative staff positions?",
+    "answer": "",
+    "document": "Employee Policy and Salary Structure",
+    "page": 1,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "What is the university's policy on studying on Mars?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "admin"
+  },
+  {
+    "question": "What is the refund policy for lost parking permits?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "How many free vending machine snacks does the student council provide per month?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What departments are located on the main campus?",
+    "answer": "Computer Science, Electronics, Mechanical Engineering, Business Administration",
+    "document": "Campus Information",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "By what date must scholarship applications be submitted?",
+    "answer": "30 September",
+    "document": "Scholarship Policy",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What are the Administration Office's operating hours?",
+    "answer": "Monday to Saturday, 9:00 AM to 5:00 PM",
+    "document": "Campus Information",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "What time does the central library open and close, according to the campus information sheet?",
+    "answer": "8:00 AM to 9:00 PM",
+    "document": "Campus Information",
+    "page": 2,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "hr"
+  },
+  {
+    "question": "Where is the campus cafeteria located, and during what hours does it serve meals?",
+    "answer": "Block B, 8:00 AM to 7:00 PM",
+    "document": "Campus Information",
+    "page": 2,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "How many books may a faculty member borrow at one time, and for how long?",
+    "answer": "10 books for 30 days",
+    "document": "Library Borrowing Rules",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "Can periodicals be borrowed from the library?",
+    "answer": "No, periodicals and the reference section may not be borrowed and must be used within the library",
+    "document": "Library Borrowing Rules",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "A faculty member currently has 8 books checked out. Are they within their borrowing limit, and how many more could they still borrow?",
+    "answer": "Yes, within the 10-book limit for faculty; they could borrow 2 more",
+    "document": "Library Borrowing Rules",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "When does the odd semester run, and when are its end-semester examinations held?",
+    "answer": "July to December; examinations in the first two weeks of December",
+    "document": "Academic Calendar",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "When is winter break according to the academic calendar?",
+    "answer": "25 December to 1 January",
+    "document": "Academic Calendar",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "If end-semester exams for the even semester are held in the last two weeks of April, which month does that semester begin?",
+    "answer": "January",
+    "document": "Academic Calendar",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What electronic devices are prohibited in the examination hall?",
+    "answer": "Mobile phones, smartwatches, and other electronic devices",
+    "document": "Examination Rules",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What must a student carry with them at all times during an examination?",
+    "answer": "Their institute-issued photo ID card",
+    "document": "Examination Rules",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "A student has 80% attendance but has not cleared all outstanding fee dues. Are they eligible to sit for the semester exam?",
+    "answer": "No - both 75% attendance and cleared fee dues are required; unpaid dues alone disqualifies them even with sufficient attendance",
+    "document": "Examination Rules",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "admin"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What is the income threshold for the Need-Based Scholarship, and how much of tuition does it cover?",
+    "answer": "Family income below Rs. 5,00,000 per year; covers up to 30% of tuition fees",
+    "document": "Scholarship Policy",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "A student's family income is Rs. 4,50,000 per year and they rank in the top 20% of their class. Which scholarship, if any, are they eligible for based on this information?",
+    "answer": "Need-Based Scholarship only (income under Rs. 5,00,000); not the Merit Scholarship, which requires the top 10%",
+    "document": "Scholarship Policy",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "admin"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What is the income threshold for the Need-Based Scholarship?",
+    "answer": "",
+    "document": "Scholarship Policy",
+    "page": 1,
+    "allowed_roles": [
+      "student",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "How often is promotion eligibility reviewed, and how many peer-reviewed publications are required since the last promotion?",
+    "answer": "Every 4 years; a minimum of 3 peer-reviewed publications",
+    "document": "Faculty Appointment and Promotion Policy",
+    "page": 1,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "Up to how much is conference travel reimbursed per faculty member per year, and whose prior approval is required?",
+    "answer": "Up to Rs. 50,000 per academic year; prior approval from the Head of Department",
+    "document": "Faculty Appointment and Promotion Policy",
+    "page": 2,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "How many peer-reviewed publications are required for a faculty member's promotion?",
+    "answer": "",
+    "document": "Faculty Appointment and Promotion Policy",
+    "page": 1,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "How many credit hours per semester are Associate Professors and Professors expected to teach?",
+    "answer": "A minimum of 9 credit hours per semester",
+    "document": "Faculty Workload Policy",
+    "page": 1,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "What is the difference in minimum teaching load between an Assistant Professor and an Associate Professor?",
+    "answer": "3 credit hours per semester (12 for Assistant Professor vs 9 for Associate Professor)",
+    "document": "Faculty Workload Policy",
+    "page": 1,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "multi_hop",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "How many credit hours must an Assistant Professor teach per semester?",
+    "answer": "",
+    "document": "Faculty Workload Policy",
+    "page": 1,
+    "allowed_roles": [
+      "faculty",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "How many days of paid paternity leave are employees entitled to?",
+    "answer": "15 days",
+    "document": "Employee Leave Policy",
+    "page": 2,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "hr"
+  },
+  {
+    "question": "Does unused casual leave carry forward to the following year?",
+    "answer": "No",
+    "document": "Employee Leave Policy",
+    "page": 1,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "hr"
+  },
+  {
+    "question": "What is the paid maternity leave entitlement for employees?",
+    "answer": "",
+    "document": "Employee Leave Policy",
+    "page": 2,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "What is the approximate monthly salary band for an Assistant Professor?",
+    "answer": "Rs. 80,000 to Rs. 1,20,000",
+    "document": "Employee Policy and Salary Structure",
+    "page": 2,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "hr"
+  },
+  {
+    "question": "How long must non-faculty positions be advertised internally before being posted externally?",
+    "answer": "2 weeks",
+    "document": "Employee Policy and Salary Structure",
+    "page": 1,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "simple",
+    "asked_as_role": "hr"
+  },
+  {
+    "question": "What is the approximate monthly salary band for Administrative Staff?",
+    "answer": "",
+    "document": "Employee Policy and Salary Structure",
+    "page": 2,
+    "allowed_roles": [
+      "hr",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "Who signed the scanned library closure notice?",
+    "answer": "The Librarian",
+    "document": "Library Closure Notice",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "faculty",
+      "hr",
+      "admin",
+      "guest"
+    ],
+    "question_type": "visual_scanned",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "What is the title of the scanned hostel leave application form?",
+    "answer": "Hostel Leave Application Form",
+    "document": "Hostel Leave Application Form",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "admin"
+    ],
+    "question_type": "visual_scanned",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "According to the scanned hostel leave form, whose signature does it require?",
+    "answer": "The Warden's signature",
+    "document": "Hostel Leave Application Form",
+    "page": null,
+    "allowed_roles": [
+      "student",
+      "admin"
+    ],
+    "question_type": "unauthorized",
+    "asked_as_role": "hr"
+  },
+  {
+    "question": "What is the process for requesting a semester exchange program abroad?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "How many parking spots are reserved for visiting faculty?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "faculty"
+  },
+  {
+    "question": "What is the institute's policy on keeping pets in student hostels?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "What is the procedure for appealing a plagiarism finding?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "student"
+  },
+  {
+    "question": "How many GB of Wi-Fi data are allocated per student per month?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "guest"
+  },
+  {
+    "question": "What is the reimbursement policy for personal laptop damage on campus?",
+    "answer": "",
+    "document": "",
+    "page": null,
+    "allowed_roles": [],
+    "question_type": "unanswerable",
+    "asked_as_role": "admin"
+  }
+]

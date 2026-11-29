@@ -1,0 +1,55 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Knowledge Agent{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">Enterprise Knowledge Agent<small>Citation-grounded &middot; Access-controlled</small></div>
+    </div>
+    <div class="role-badge role-{{ user.role }}"><span class="dot"></span>{{ user.get_role_display }} &middot; {{ user.username }}</div>
+
+    <nav class="nav-group">
+      <div class="nav-label">Workspace</div>
+      <a class="nav-link {% if request.resolver_match.view_name == 'accounts:dashboard' %}active{% endif %}" href="{% url 'accounts:dashboard' %}">Dashboard</a>
+      <a class="nav-link {% if request.resolver_match.namespace == 'chat' %}active{% endif %}" href="{% url 'chat:chat' %}">Ask a question</a>
+
+      {% if user.role == 'admin' %}
+      <div class="nav-label">Administration</div>
+      <a class="nav-link {% if request.resolver_match.url_name == 'upload' %}active{% endif %}" href="{% url 'documents:upload' %}">Upload document</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'list' %}active{% endif %}" href="{% url 'documents:list' %}">Documents</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'approvals' %}active{% endif %}" href="{% url 'governance:approvals' %}">Approvals</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'audit_log' %}active{% endif %}" href="{% url 'governance:audit_log' %}">Audit log</a>
+      <a class="nav-link {% if request.resolver_match.namespace == 'evaluation' %}active{% endif %}" href="{% url 'evaluation:dashboard' %}">Evaluation</a>
+      <a class="nav-link" href="{% url 'admin:index' %}">Django admin</a>
+      {% endif %}
+    </nav>
+
+    <div class="nav-footer">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="nav-link" style="width:100%; text-align:left; background:none; border:none; cursor:pointer; font-family: var(--font-body);">Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="content{% block content_width %}{% endblock %}">
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block anon_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Document register</div>
+    <h1 class="mt-0">Documents</h1>
+  </div>
+  <a href="{% url 'documents:upload' %}" class="btn btn-primary">Upload document</a>
+</div>
+
+<div class="card">
+  {% if documents %}
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Department</th><th>Type</th><th>Access roles</th><th>Status</th><th>Chunks</th><th>Uploaded</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for doc in documents %}
+      <tr>
+        <td>{{ doc.title }}{% if doc.is_scanned_source %} <span class="pill pill-neutral">OCR</span>{% endif %}</td>
+        <td>{{ doc.department }}</td>
+        <td>{{ doc.get_document_type_display }}</td>
+        <td>
+          {% for role in doc.access_roles %}<span class="pill pill-neutral">{{ role }}</span> {% endfor %}
+        </td>
+        <td>
+          {% if doc.status == 'ready' %}<span class="pill pill-allow">Ready</span>
+          {% elif doc.status == 'failed' %}<span class="pill pill-deny">Failed</span>
+          {% elif doc.status == 'processing' %}<span class="pill pill-caution">Processing</span>
+          {% else %}<span class="pill pill-neutral">Uploaded</span>{% endif %}
+        </td>
+        <td>{{ doc.chunk_count }}</td>
+        <td class="small muted">{{ doc.upload_date|date:"M d, Y" }}</td>
+        <td>
+          <form method="post" action="{% url 'documents:reprocess' doc.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline btn-sm">Reprocess</button>
+          </form>
+        </td>
+      </tr>
+      {% if doc.status == 'failed' and doc.processing_error %}
+      <tr><td colspan="8" class="small" style="color:var(--deny)">{{ doc.processing_error }}</td></tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No documents yet. Upload one, or run <code>python manage.py seed_dataset</code> to load the sample set.</div>
+  {% endif %}
+</div>
+{% endblock %}

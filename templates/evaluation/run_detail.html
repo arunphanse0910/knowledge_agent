@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ run.name }} - run detail{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Evaluation run</div>
+    <h1 class="mt-0">{{ run.name }}</h1>
+    <a href="{% url 'evaluation:dashboard' %}" class="small">&larr; Back to dashboard</a>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Question</th><th>Type</th><th>Role</th><th>Doc found</th><th>Answer OK</th><th>Citation OK</th><th>Hallucinated</th><th>Permission</th><th>Latency</th></tr></thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td class="small" style="max-width:280px;">{{ r.gold_question.question }}</td>
+        <td class="small">{{ r.gold_question.get_question_type_display }}</td>
+        <td class="small">{{ r.gold_question.asked_as_role }}</td>
+        <td>{% if r.expected_doc_retrieved %}<span class="pill pill-allow">Yes</span>{% else %}<span class="pill pill-deny">No</span>{% endif %}</td>
+        <td>{% if r.answer_matches_expected %}<span class="pill pill-allow">Yes</span>{% else %}<span class="pill pill-neutral">No</span>{% endif %}</td>
+        <td>{% if r.citation_valid %}<span class="pill pill-allow">Yes</span>{% else %}<span class="pill pill-neutral">No</span>{% endif %}</td>
+        <td>{% if r.hallucinated %}<span class="pill pill-deny">Yes</span>{% else %}<span class="pill pill-allow">No</span>{% endif %}</td>
+        <td>{% if r.permission_correctly_enforced == True %}<span class="pill pill-allow">Correct</span>{% elif r.permission_correctly_enforced == False %}<span class="pill pill-deny">Failed</span>{% else %}<span class="muted small">n/a</span>{% endif %}</td>
+        <td class="small">{{ r.latency_seconds|floatformat:2 }}s</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

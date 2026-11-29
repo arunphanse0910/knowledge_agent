@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load chat_extras %}
+{% block title %}Ask a question{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Module 9-11 &middot; Grounded Q&amp;A</div>
+    <h1 class="mt-0">Ask the knowledge agent</h1>
+    <p class="muted small mt-0">Answers are grounded only in documents your role ({{ user.get_role_display }}) is permitted to see, with a citation for every claim.</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    <textarea name="question" rows="3" placeholder="e.g. What is the minimum attendance requirement?" required>{{ request.POST.question }}</textarea>
+    <button type="submit" class="btn btn-primary">Ask</button>
+  </form>
+</div>
+
+{% if answer %}
+<div class="card">
+  <div class="card-title-row">
+    <h3 class="mt-0">{{ answer.query.question }}</h3>
+    {% if not answer.guardrail_flagged %}
+    <span class="pill pill-{{ answer.confidence_category|lower }}">Confidence: {{ answer.confidence_category }} ({{ answer.confidence_score }}%)</span>
+    {% endif %}
+  </div>
+
+  {% if answer.guardrail_flagged %}
+    <div class="guardrail-block">&#9888; {{ answer.answer_text }}</div>
+  {% elif answer.abstained %}
+    <div class="abstain-block">{{ answer.answer_text }}</div>
+  {% else %}
+    <div class="answer-block">{{ answer.answer_text|citation_markers }}</div>
+
+    {% if answer.citations %}
+    <h3 style="margin-top:22px;">Sources</h3>
+    {% for c in answer.citations %}
+    <div class="evidence-card">
+      <div class="evidence-meta">
+        <span class="stamp-num">[{{ c.marker }}]</span>
+        <span>{{ c.document_title }}</span>
+        {% if c.page %}<span>p.{{ c.page }}</span>{% elif c.section %}<span>{{ c.section }}</span>{% endif %}
+        {% if c.used_ocr %}<span class="pill pill-neutral" style="padding:1px 6px;">OCR</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <details class="small muted" style="margin-top:14px;">
+      <summary>Confidence breakdown</summary>
+      <table style="margin-top:8px;">
+        <tbody>
+        {% for key, value in answer.confidence_components.items %}
+          <tr><td class="mono">{{ key }}</td><td>{{ value }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </details>
+
+    <div class="confidence-row small muted">
+      <span class="mono">{{ answer.llm_provider }}/{{ answer.llm_model }}</span>
+      <span>&middot;</span>
+      <span>{{ answer.latency_seconds|floatformat:2 }}s</span>
+    </div>
+
+    {% if answer.id %}
+<form method="post"
+      action="{% url 'governance:submit_feedback' answer.id %}"
+      style="border-top:1px solid var(--line); padding-top:14px; margin-top:6px;">
+
+  {% csrf_token %}
+
+  <label class="small mt-0" style="margin-bottom:8px;">
+    Was this answer useful?
+  </label>
+
+  <div class="checkbox-row" style="align-items:flex-start;">
+
+    <button type="submit"
+            name="vote"
+            value="up"
+            class="btn btn-outline btn-sm">
+      👍 Yes
+    </button>
+
+    <button type="submit"
+            name="vote"
+            value="down"
+            class="btn btn-outline btn-sm">
+      👎 No
+    </button>
+
+    <select name="reason"
+            style="width:auto; margin-bottom:0;">
+
+      <option value="">
+        Reason (if no)…
+      </option>
+
+      <option value="wrong_answer">
+        Wrong answer
+      </option>
+
+      <option value="missing_info">
+        Missing information
+      </option>
+
+      <option value="wrong_citation">
+        Wrong citation
+      </option>
+
+    </select>
+
+  </div>
+
+</form>
+{% endif %}
+  {% endif %}
+</div>
+{% endif %}
+
+{% if recent_questions %}
+<div class="card" style="margin-top:18px;">
+  <h2>Recent questions</h2>
+
+  <div style="margin-top:12px;">
+    {% for item in recent_questions %}
+      <div style="
+          padding:12px 0;
+          border-bottom:1px solid var(--line);
+        ">
+
+        <div style="font-weight:600;">
+          {{ item.query.question }}
+        </div>
+
+        <div class="small muted">
+          {% if item.guardrail_flagged %}
+            <span class="pill pill-deny">Blocked</span>
+          {% elif item.abstained %}
+            <span class="pill pill-caution">Abstained</span>
+          {% else %}
+            <span class="pill pill-{{ item.confidence_category|lower }}">
+              {{ item.confidence_category }}
+            </span>
+          {% endif %}
+
+          {{ item.created_at|date:"M d, H:i" }}
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

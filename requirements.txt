@@ -1,0 +1,33 @@
+# --- Web framework -----------------------------------------------------
+Django>=5.0,<5.1
+dj-database-url>=2.1        # only used if DATABASE_URL is set (Postgres); harmless otherwise
+gunicorn>=22.0                # production WSGI server, used by Dockerfile/docker-compose
+psycopg2-binary>=2.9          # Postgres driver, only exercised if DATABASE_URL is set
+ 
+# --- Configuration -------------------------------------------------------
+python-dotenv>=1.0             # knowledge_agent/settings.py imports this unconditionally
+                                # (`from dotenv import load_dotenv`) - required, not optional,
+                                # even before any LLM provider is chosen
+ 
+# --- Document ingestion (Modules 2-4) ----------------------------------
+PyMuPDF>=1.24                # PDF text extraction + page rasterisation for OCR
+python-docx>=1.1             # DOCX extraction
+Pillow>=10.0                 # image handling
+pytesseract>=0.3.10          # OCR wrapper - also requires the tesseract-ocr SYSTEM package, see README
+ 
+# --- Retrieval (Modules 5-8) --------------------------------------------
+sentence-transformers>=3.0   # embeddings + cross-encoder reranker (pulls in torch/transformers)
+faiss-cpu>=1.8                # vector index
+rank-bm25>=0.2.2              # keyword index
+ 
+# --- Generation (Module 9) -----------------------------------------------
+google-genai>=1.0             # optional - only used if LLM_PROVIDER=gemini (the current .env default)
+anthropic>=0.34               # optional - only used if LLM_PROVIDER=anthropic
+openai>=1.40                  # optional - only used if LLM_PROVIDER=openai
+ 
+# --- Dataset generation (dev/demo only) ---------------------------------
+reportlab>=4.2                # synthesizes the sample PDF dataset in seed_dataset
+ 
+# --- Testing ---------------------------------------------------------------
+# (Django's own test runner is used - `python manage.py test` - no extra
+#  test framework dependency required.)

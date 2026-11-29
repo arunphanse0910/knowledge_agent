@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Approvals{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Module 13 &middot; Agent / Copilot Layer</div>
+    <h1 class="mt-0">Approval gate</h1>
+    <p class="muted small mt-0">Restricted tool calls (delete a document, modify permissions) never execute on request &mdash; they wait here for an admin to approve or reject.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3 class="mt-0">Pending ({{ pending.count }})</h3>
+  {% if pending %}
+  <table>
+    <thead><tr><th>Requested</th><th>Tool</th><th>Requested by</th><th>Args</th><th></th></tr></thead>
+    <tbody>
+      {% for approval in pending %}
+      <tr>
+        <td class="small">{{ approval.created_at|date:"M d, H:i" }}</td>
+        <td><span class="pill pill-caution">{{ approval.tool_name }}</span></td>
+        <td>{{ approval.requested_by }}</td>
+        <td class="mono small">{{ approval.tool_args }}</td>
+        <td>
+          <div class="checkbox-row" style="margin:0;">
+            <form method="post" action="{% url 'governance:approve' approval.pk %}">
+              {% csrf_token %}<button type="submit" class="btn btn-primary btn-sm">Approve</button>
+            </form>
+            <form method="post" action="{% url 'governance:reject' approval.pk %}">
+              {% csrf_token %}<button type="submit" class="btn btn-deny btn-sm">Reject</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted small">Nothing pending review.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3 class="mt-0">Recent decisions</h3>
+  {% if decided %}
+  <table>
+    <thead><tr><th>Tool</th><th>Requested by</th><th>Status</th><th>Reviewed by</th><th>Result</th></tr></thead>
+    <tbody>
+      {% for approval in decided %}
+      <tr>
+        <td>{{ approval.tool_name }}</td>
+        <td>{{ approval.requested_by }}</td>
+        <td><span class="pill pill-{% if approval.status == 'approved' %}allow{% else %}deny{% endif %}">{{ approval.status }}</span></td>
+        <td>{{ approval.reviewed_by|default:"-" }}</td>
+        <td class="small muted">{{ approval.execution_result|truncatechars:80 }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted small">No decisions yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

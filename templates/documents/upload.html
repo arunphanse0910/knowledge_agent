@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Upload document{% endblock %}
+{% block content_width %} narrow{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Module 2 &middot; Document Upload</div>
+    <h1 class="mt-0">Upload a document</h1>
+    <p class="muted small mt-0">Accepted formats: PDF, DOCX, PNG, JPG. Scanned pages and images are OCR'd automatically during processing.</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="{{ form.title.id_for_label }}">Title</label>
+    {{ form.title }}
+    {{ form.title.errors }}
+
+    <label for="{{ form.file.id_for_label }}">File</label>
+    {{ form.file }}
+    {{ form.file.errors }}
+
+    <label for="{{ form.department.id_for_label }}">Department</label>
+    {{ form.department }}
+
+    <label for="{{ form.document_type.id_for_label }}">Document type</label>
+    {{ form.document_type }}
+
+    <label>Access roles &mdash; who can this be retrieved for?</label>
+    <div class="checkbox-row">
+      {% for checkbox in form.access_roles %}
+        <label>{{ checkbox.tag }} {{ checkbox.choice_label }}</label>
+      {% endfor %}
+    </div>
+    {{ form.access_roles.errors }}
+    <p class="field-help">Permission checking happens at the retrieval layer, not just in this UI &mdash; a role not selected here cannot retrieve this document's content under any query.</p>
+
+    <button type="submit" class="btn btn-primary">Upload &amp; process</button>
+  </form>
+</div>
+{% endblock %}
