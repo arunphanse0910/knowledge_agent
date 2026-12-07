@@ -1,4 +1,4 @@
-# Multimodal RAG Enterprise Knowledge Agent
+# Multimodal RAG Enterprise Knowledge Agent with Citation Grounding and Access Control
 
 A Django implementation of the project blueprint: a permission-aware,
 citation-grounded RAG system over an organization's PDF/DOCX/scanned
